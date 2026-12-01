@@ -35,9 +35,9 @@ func ModProject(uuid string, args MOD, config pkgConfig.Config) error {
 	name := strings.TrimSpace(args.Name)
 	sender := strings.TrimSpace(args.Sender)
 	replyTo := strings.TrimSpace(args.ReplyTo)
-	authUsers := pkgDefine.TrimSpaceArray(args.AuthUsers)
-	domains := pkgDefine.TrimSpaceArray(args.Domains)
-	servers := parseServers(pkgDefine.TrimSpaceArray(args.Servers))
+	// authUsers := pkgDefine.TrimSpaceArray(args.AuthUsers)
+	// domains := pkgDefine.TrimSpaceArray(args.Domains)
+	// servers := parseServers(pkgDefine.TrimSpaceArray(args.Servers))
 	rateLimit := strings.TrimSpace(args.RateLimit)
 	rcptPattern := strings.TrimSpace(args.RcptPattern)
 
