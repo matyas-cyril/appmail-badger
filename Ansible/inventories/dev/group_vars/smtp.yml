@@ -1,0 +1,13 @@
+
+
+pam_pg_host: postgres
+pam_pg_port: 5432
+pam_pg_db_name: AppMail
+pam_pg_user: Badger
+pam_pg_password: Password
+pam_pg_sslmode: false
+pam_pg_timeout: 3
+
+domains_list:
+  - test.fr
+
