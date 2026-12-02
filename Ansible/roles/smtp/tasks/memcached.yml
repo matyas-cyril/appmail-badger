@@ -19,8 +19,21 @@
     backup: no
   with_items:
     - { src: 'memcached/memcached.conf', dest: '/etc/memcached.conf', owner: 'root', group: 'root', mode: '0644' }
-  notify:
-    restart_memcached
+  register:
+    memcached_conf
+  tags:
+    - install-memcached
+    - update-memcached
+
+- name: "Redémarrer memcached en forçant un peu..."
+  service:
+    name: memcached
+    state: started
+  register: memcached_start
+  until: memcached_start is not failed
+  retries: 5
+  delay: 1
+  when: memcached_conf.changed
   tags:
     - install-memcached
     - update-memcached
