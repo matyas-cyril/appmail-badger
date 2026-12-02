@@ -1,2 +1,4 @@
 # Liste des domaines autorisés
-email.test
+{% for dom in domains_list %}
+{{ dom | string | trim }}
+{% endfor %}

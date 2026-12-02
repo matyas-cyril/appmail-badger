@@ -11,12 +11,12 @@ pidfile: "/var/run/policyd-rate-limit/policyd-rate-limit.pid"
 
 # The config to connect to a postgresql server.
 pgsql_config:
-    database: "AppMail"
-    user: "Badger"
-    password: "Password"
-    host: "postgres"
-    port: 5432
-    connect_timeout: 5
+    database: "{{ _pg_db_name }}"
+    user: "{{ _pg_user }}"
+    password: "{{ _pg_password }}"
+    host: "{{ _pg_host }}"
+    port: {{ _pg_port }}
+    connect_timeout: {{ _pg_timeout }}
 
 # Which data backend to use. Possible values are 0 for sqlite3, 1 for mysql and 2 for postgresql.
 backend: 2
