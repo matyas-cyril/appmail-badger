@@ -2,3 +2,21 @@
 # vars file for smtp
 _hostname: "{%- if hostname is string -%}{{ hostname | trim }}{%- else -%}{{ ansible_hostname }}{%- endif -%}"
 _hostname_fqdn: "{%- if hostname_fqdn is string -%}{{ hostname_fqdn | trim }}{%- else -%}{{ _hostname + '.localhost' | string }}{%- endif -%}"
+
+
+# Postgres
+_pg_host: "{{ (pam_pg_host | default('') | string | trim) or '127.0.0.1' }}"
+_pg_port: "{{ pam_pg_port | default(5432, true) | int }}"
+_pg_db_name: "{{ pam_pg_db_name | default('') | string | trim }}"
+_pg_user: "{{ pam_pg_user | default('') | string | trim }}"
+_pg_password: "{{ pam_pg_password | default('') | string | trim }}"
+_pg_sslmode: "{{ pam_pg_sslmode | default(false, true) | bool }}"
+_pg_timeout: "{{ pam_pg_timeout | default(3, true) | int }}"
+
+# Memcached
+_memcached_host: "{{ (memcached_host | default('') | string | trim) or '127.0.0.1' }}"
+_memcached_port: "{{ memcached_port | default(11211, true) | int }}"
+_memcached_timeout: "{{ memcached_timeout | default(3, true) | int }}"
+_memcached_max_try: "{{ memcached_max_try | default(2, true) | int }}"
+_memcached_retry_pause: "{{ memcached_retry_pause | default(1, true) | int }}"
+_memcached_ttl: "{{ memcached_ttl | default(60, true) | int }}"
