@@ -9,6 +9,7 @@
       - libssl3t64
       - libargon2-1
       - libinih1
+      - libsasl2-modules
     state: present
     install_recommends: no
   tags:
@@ -110,7 +111,44 @@
   with_items:
     - { src: 'saslauthd/saslauthd.conf', dest: '/etc/default/saslauthd', owner: 'root', group: 'root', mode: '0644' }
   notify:
+    - restart_sasl
+    - restart_postfix
+  tags:
+    - install-sasl
+    - update-sasl
+
+- name: "Créer le répertoire d'override systemd"
+  file:
+    path: /etc/systemd/system/saslauthd.service.d
+    state: directory
+    owner: root
+    group: root
+    mode: 0755
+  tags:
+    - install-sasl
+    - update-sasl
+
+- name: "Configurer le PID pour Systemd"
+  copy:
+    src: "{{ item.src }}"
+    dest: "{{ item.dest }}"
+    owner: "{{ item.owner }}"
+    group: "{{ item.group }}"
+    mode: "{{ item.mode }}"
+    backup: no
+  with_items:
+    - { src: 'saslauthd/sasl-override.conf', dest: '/etc/systemd/system/saslauthd.service.d/override.conf', owner: 'root', group: 'root', mode: '0644' }
+  notify:
     restart_sasl
+  tags:
+    - install-sasl
+    - update-sasl
+  register: sasl_systemd_reload
+
+- name: "Recharger systemd si le fichier override.conf est modifié"
+  systemd:
+    daemon_reload: true
+  when: sasl_systemd_reload.changed
   tags:
     - install-sasl
     - update-sasl
