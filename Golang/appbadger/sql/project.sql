@@ -192,14 +192,14 @@ RETURNING id_project AS uuid, name, sender, enabled;
 -- name: ModProject :one
 UPDATE Projects
 SET
-    name = sqlc.narg('Name'),
-    sender = sqlc.narg('Sender'),
-    reply_to = sqlc.narg('ReplyTo'),
-    rcpt_max = sqlc.narg('RcptMax'),
-    burst = sqlc.narg('Burst'),
-    rate_limit = sqlc.narg('RateLimit'),
-    size_max = sqlc.narg('SizeMax'),
-    rcpt_pattern = sqlc.narg('RcptPattern'),
-    enabled = sqlc.narg('Enable')
+    name = COALESCE(sqlc.narg('Name'), name),
+    sender = COALESCE(sqlc.narg('Sender'), sender),
+    reply_to = COALESCE(sqlc.narg('ReplyTo'), reply_to),
+    rcpt_max = COALESCE(sqlc.narg('RcptMax'), rcpt_max),
+    burst = COALESCE(sqlc.narg('Burst'), burst),
+    rate_limit = COALESCE(sqlc.narg('RateLimit'), rate_limit),
+    size_max = COALESCE(sqlc.narg('SizeMax'), size_max),
+    rcpt_pattern = COALESCE(sqlc.narg('RcptPattern'), rcpt_pattern),
+    enabled = COALESCE(sqlc.narg('Enable'), enabled)
 WHERE id_project = sqlc.arg('UUID')
 RETURNING id_project AS uuid, name, sender, reply_to, rcpt_max, burst, rate_limit,size_max,rcpt_pattern, enabled;

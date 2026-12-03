@@ -513,15 +513,15 @@ func (q *Queries) GetProjects(ctx context.Context) ([]GetProjectsRow, error) {
 const modProject = `-- name: ModProject :one
 UPDATE Projects
 SET
-    name = $1,
-    sender = $2,
-    reply_to = $3,
-    rcpt_max = $4,
-    burst = $5,
-    rate_limit = $6,
-    size_max = $7,
-    rcpt_pattern = $8,
-    enabled = $9
+    name = COALESCE($1, name),
+    sender = COALESCE($2, sender),
+    reply_to = COALESCE($3, reply_to),
+    rcpt_max = COALESCE($4, rcpt_max),
+    burst = COALESCE($5, burst),
+    rate_limit = COALESCE($6, rate_limit),
+    size_max = COALESCE($7, size_max),
+    rcpt_pattern = COALESCE($8, rcpt_pattern),
+    enabled = COALESCE($9, enabled)
 WHERE id_project = $10
 RETURNING id_project AS uuid, name, sender, reply_to, rcpt_max, burst, rate_limit,size_max,rcpt_pattern, enabled
 `
