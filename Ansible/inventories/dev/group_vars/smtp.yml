@@ -1,5 +1,5 @@
 
-
+# Définir la connexion à la BDD PostgreSQL
 pam_pg_host: postgres
 pam_pg_port: 5432
 pam_pg_db_name: AppMail
@@ -8,6 +8,15 @@ pam_pg_password: Password
 pam_pg_sslmode: false
 pam_pg_timeout: 3
 
+# Définir le miroir Clamav
+# clamav_private_mirror:
+
+# Liste des domaines autorisés
 domains_list:
   - test.fr
 
+# Définir la connexion à Redis
+redis_host: redis
+redis_port: 6379
+redis_timeout: 3
+redis_db: 1

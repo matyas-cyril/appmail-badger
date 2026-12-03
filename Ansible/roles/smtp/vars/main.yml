@@ -20,3 +20,9 @@ _memcached_timeout: "{{ memcached_timeout | default(3, true) | int }}"
 _memcached_max_try: "{{ memcached_max_try | default(2, true) | int }}"
 _memcached_retry_pause: "{{ memcached_retry_pause | default(1, true) | int }}"
 _memcached_ttl: "{{ memcached_ttl | default(60, true) | int }}"
+
+# Redis
+_redis_host: "{{ (redis_host | default('') | string | trim) or '127.0.0.1' }}"
+_redis_port: "{{ redis_port | default(6379, true) | int }}"
+_redis_timeout: "{{ redis_timeout | default(3, true) | int }}"
+_redis_db: "{{ redis_database | default(1, true) | int }}"
