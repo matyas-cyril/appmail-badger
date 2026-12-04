@@ -37,12 +37,11 @@ func ModProject(uuid string, args MOD, config pkgConfig.Config) error {
 	replyTo := strings.TrimSpace(args.ReplyTo)
 	// authUsers := pkgDefine.TrimSpaceArray(args.AuthUsers)
 	domains := pkgDefine.TrimSpaceArray(args.Domains)
-	// servers := parseServers(pkgDefine.TrimSpaceArray(args.Servers))
+	servers := parseServers(pkgDefine.TrimSpaceArray(args.Servers))
 	rateLimit := strings.TrimSpace(args.RateLimit)
 	rcptPattern := strings.TrimSpace(args.RcptPattern)
 
 	mod_proj := false
-	mod_proj_srv := false
 
 	argsModProj := db.ModProjectParams{
 
@@ -194,9 +193,11 @@ func ModProject(uuid string, args MOD, config pkgConfig.Config) error {
 		_, errDelProj := dbx.DelProjectDomain(cnx.Ctx, pgUUID)
 		if errDelProj != nil {
 			return json.NewEncoder(os.Stdout).Encode(struct {
+				UUID   string
 				Status bool
 				Err    string
 			}{
+				UUID:   pgUUID.String(),
 				Status: false,
 				Err:    errDelProj.Error(),
 			})
@@ -233,8 +234,38 @@ func ModProject(uuid string, args MOD, config pkgConfig.Config) error {
 		}
 	}
 
-	if mod_proj_srv {
-		// ProjectsServers
+	if servers != nil {
+
+		// Supprimer les FK dans la table ProjectsServers
+		_, errDelProj := dbx.DelProjectServer(cnx.Ctx, pgUUID)
+		if errDelProj != nil {
+			return json.NewEncoder(os.Stdout).Encode(struct {
+				UUID   string
+				Status bool
+				Err    string
+			}{
+				UUID:   pgUUID.String(),
+				Status: false,
+				Err:    errDelProj.Error(),
+			})
+		}
+
+		rsltAddSrvProj, _ := dbx.AddServerInProject(cnx.Ctx, db.AddServerInProjectParams{
+			UUIDProject: pgUUID,
+			IPs:         servers.ip,
+			ServerNames: servers.name,
+		})
+
+		if len(rsltAddSrvProj) == 0 {
+			return json.NewEncoder(os.Stdout).Encode(struct {
+				Status bool
+				Err    string
+			}{
+				Status: false,
+				Err:    fmt.Errorf("at least one auth server %s not available", pkgDefine.TrimSpaceArray(args.Servers)[:]).Error(),
+			})
+		}
+
 	}
 
 	// Commit si tout est OK, sinon Rollback par les return avant

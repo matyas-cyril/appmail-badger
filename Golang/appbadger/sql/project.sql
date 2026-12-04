@@ -208,3 +208,8 @@ RETURNING id_project AS uuid, name, sender, reply_to, rcpt_max, burst, rate_limi
 DELETE FROM ProjectsDomains
 WHERE id_project = sqlc.arg('UUID')
 RETURNING id_project AS uuid;
+
+-- name: DelProjectServer :one
+DELETE FROM ProjectsServers
+WHERE id_project = sqlc.arg('UUID')
+RETURNING id_project AS uuid;
