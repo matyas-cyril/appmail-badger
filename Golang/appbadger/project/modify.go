@@ -35,7 +35,7 @@ func ModProject(uuid string, args MOD, config pkgConfig.Config) error {
 	name := strings.TrimSpace(args.Name)
 	sender := strings.TrimSpace(args.Sender)
 	replyTo := strings.TrimSpace(args.ReplyTo)
-	// authUsers := pkgDefine.TrimSpaceArray(args.AuthUsers)
+	authUsers := pkgDefine.TrimSpaceArray(args.AuthUsers)
 	domains := pkgDefine.TrimSpaceArray(args.Domains)
 	servers := parseServers(pkgDefine.TrimSpaceArray(args.Servers))
 	rateLimit := strings.TrimSpace(args.RateLimit)
@@ -263,6 +263,53 @@ func ModProject(uuid string, args MOD, config pkgConfig.Config) error {
 			}{
 				Status: false,
 				Err:    fmt.Errorf("at least one auth server %s not available", pkgDefine.TrimSpaceArray(args.Servers)[:]).Error(),
+			})
+		}
+
+	}
+
+	if len(authUsers) > 0 {
+
+		// Supprimer les FK dans la table Auth
+		_, errDelAuth := dbx.DelProjectAuth(cnx.Ctx, pgUUID)
+		if errDelAuth != nil {
+			return json.NewEncoder(os.Stdout).Encode(struct {
+				UUID   string
+				Status bool
+				Err    string
+			}{
+				UUID:   pgUUID.String(),
+				Status: false,
+				Err:    errDelAuth.Error(),
+			})
+		}
+
+		// Ajouter des utilisateurs pour l'Authentification
+		rsltAddAuthProj, err := dbx.AddAuthInProject(cnx.Ctx, db.AddAuthInProjectParams{
+			UUID:  pgUUID,
+			Users: authUsers,
+		})
+		if err != nil {
+			return json.NewEncoder(os.Stdout).Encode(struct {
+				UUID   string
+				Status bool
+				Err    string
+			}{
+				UUID:   pgUUID.String(),
+				Status: false,
+				Err:    err.Error(),
+			})
+		}
+
+		if len(rsltAddAuthProj) == 0 {
+			return json.NewEncoder(os.Stdout).Encode(struct {
+				UUID   string
+				Status bool
+				Err    string
+			}{
+				UUID:   pgUUID.String(),
+				Status: false,
+				Err:    fmt.Errorf("at least one auth user %s not available", authUsers[:]).Error(),
 			})
 		}
 

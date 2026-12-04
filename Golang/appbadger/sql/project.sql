@@ -213,3 +213,8 @@ RETURNING id_project AS uuid;
 DELETE FROM ProjectsServers
 WHERE id_project = sqlc.arg('UUID')
 RETURNING id_project AS uuid;
+
+-- name: DelProjectAuth :one
+DELETE FROM Auth
+WHERE id_project = sqlc.arg('UUID')
+RETURNING id_project AS uuid;
