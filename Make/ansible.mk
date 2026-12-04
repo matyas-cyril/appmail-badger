@@ -53,3 +53,6 @@ smtp-memcached-update: .smtp_memcached_update
 
 smtp-rspamd-install: .smtp_rspamd_install
 smtp-rspamd-update: .smtp_rspamd_update
+
+smtp-appbadgerCli-install: .smtp_appbadgerCli_install
+smtp-appbadgerCli-update-conf: .smtp_appbadgerCli_update_conf

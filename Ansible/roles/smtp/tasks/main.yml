@@ -20,3 +20,8 @@
   tags:
     - install-rspamd
     - update-rspamd
+
+- include_tasks: appbadger-cli.yml
+  tags:
+    - install-appbadgerCli
+    - update-appbadgerCli-conf

@@ -89,3 +89,12 @@
 .smtp_rspamd_update:
 	ANSIBLE_CONFIG=Ansible/ansible.cfg \
 		$(VENV_DIR)/bin/ansible-playbook Ansible/smtp.yml --tags update-rspamd
+
+# appbadger-cli:
+.smtp_appbadgerCli_install:
+	ANSIBLE_CONFIG=Ansible/ansible.cfg \
+		$(VENV_DIR)/bin/ansible-playbook Ansible/smtp.yml --tags install-appbadgerCli
+
+.smtp_appbadgerCli_update_conf:
+	ANSIBLE_CONFIG=Ansible/ansible.cfg \
+		$(VENV_DIR)/bin/ansible-playbook Ansible/smtp.yml --tags update-appbadgerCli-conf

@@ -1,0 +1,39 @@
+---
+- name: "Copier le paquet deb pour appbadger-cli"
+  copy:
+    src: appbadger-cli/appbadger-cli_0.1.0_amd64.deb
+    dest: /tmp/appbadger-cli_0.1.0_amd64.deb
+  tags:
+    - install-appbadgerCli
+
+- name: "Installer ou MAJ appbadger-cli"
+  apt:
+    deb: /tmp/appbadger-cli_0.1.0_amd64.deb
+    state: present
+  tags:
+    - install-appbadgerCli
+
+- name: "Créer le dossier de config"
+  file:
+    path: /etc/appbadger
+    state: directory
+    owner: root
+    group: root
+    mode: 0755
+  tags:
+    - install-appbadgerCli
+    - update-appbadgerCli-conf
+
+- name: "Copier la conf json pour appbadger-cli"
+  template:
+    src: "{{ item.src }}"
+    dest: "{{ item.dest }}"
+    owner: "{{ item.owner }}"
+    group: "{{ item.group }}"
+    mode: "{{ item.mode }}"
+    backup: no
+  with_items:
+    - { src: 'appbadger-cli/appbadger.json.j2', dest: '/etc/appbadger/appbadger.json', owner: 'root', group: 'root', mode: '0644' }
+  tags:
+    - install-appbadgerCli
+    - update-appbadgerCli-conf
