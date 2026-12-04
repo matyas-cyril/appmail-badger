@@ -19,7 +19,7 @@ endef
 
 define fPostInst
 #!/bin/bash
-chown root:root ${DIR_INSTALL}${APP} && /bin/chmod 0440 ${DIR_INSTALL}${APP}
+chown root:root ${DIR_INSTALL}${NAME} && /bin/chmod 0550 ${DIR_INSTALL}${NAME}
 chown root:root ${DIR_CONF}${FILE_CONF} && /bin/chmod 0440 ${DIR_CONF}${FILE_CONF}
 
 endef
