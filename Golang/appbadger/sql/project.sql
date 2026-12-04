@@ -203,3 +203,8 @@ SET
     enabled = COALESCE(sqlc.narg('Enable'), enabled)
 WHERE id_project = sqlc.arg('UUID')
 RETURNING id_project AS uuid, name, sender, reply_to, rcpt_max, burst, rate_limit,size_max,rcpt_pattern, enabled;
+
+-- name: DelProjectDomain :one
+DELETE FROM ProjectsDomains
+WHERE id_project = sqlc.arg('UUID')
+RETURNING id_project AS uuid;

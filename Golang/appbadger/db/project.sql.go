@@ -275,6 +275,19 @@ func (q *Queries) AddServerInProject(ctx context.Context, arg AddServerInProject
 	return items, nil
 }
 
+const delProjectDomain = `-- name: DelProjectDomain :one
+DELETE FROM ProjectsDomains
+WHERE id_project = $1
+RETURNING id_project AS uuid
+`
+
+func (q *Queries) DelProjectDomain(ctx context.Context, uuid pgtype.UUID) (pgtype.UUID, error) {
+	row := q.db.QueryRow(ctx, delProjectDomain, uuid)
+	var uuid_2 pgtype.UUID
+	err := row.Scan(&uuid_2)
+	return uuid_2, err
+}
+
 const delProjet = `-- name: DelProjet :one
 DELETE FROM Projects
 WHERE id_project = $1

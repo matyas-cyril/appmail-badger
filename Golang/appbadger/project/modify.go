@@ -36,19 +36,18 @@ func ModProject(uuid string, args MOD, config pkgConfig.Config) error {
 	sender := strings.TrimSpace(args.Sender)
 	replyTo := strings.TrimSpace(args.ReplyTo)
 	// authUsers := pkgDefine.TrimSpaceArray(args.AuthUsers)
-	// domains := pkgDefine.TrimSpaceArray(args.Domains)
+	domains := pkgDefine.TrimSpaceArray(args.Domains)
 	// servers := parseServers(pkgDefine.TrimSpaceArray(args.Servers))
 	rateLimit := strings.TrimSpace(args.RateLimit)
 	rcptPattern := strings.TrimSpace(args.RcptPattern)
 
-	//	fmt.Println(name, sender, replyTo, authUsers, domains, servers, rateLimit, rcptPattern)
-	fmt.Println(pgUUID)
-
 	mod_proj := false
-	mod_proj_dom := false
 	mod_proj_srv := false
 
 	argsModProj := db.ModProjectParams{
+
+		UUID: pgUUID,
+
 		Name: pgtype.Text{
 			Valid: false,
 		},
@@ -94,7 +93,9 @@ func ModProject(uuid string, args MOD, config pkgConfig.Config) error {
 	if err != nil {
 		return fmt.Errorf("failed begin transaction: %w", err)
 	}
-	defer tx.Rollback(cnx.Ctx)
+	defer func() {
+		tx.Rollback(cnx.Ctx)
+	}()
 
 	dbx := db.New(cnx.Cnx).WithTx(tx)
 
@@ -186,20 +187,64 @@ func ModProject(uuid string, args MOD, config pkgConfig.Config) error {
 		}
 	}
 
-	if mod_proj_dom {
-		// ProjectsDomains
+	// On modifie les domaines
+	if len(domains) > 0 {
+
+		// Supprimer les FK dans la table ProjectsDomains
+		_, errDelProj := dbx.DelProjectDomain(cnx.Ctx, pgUUID)
+		if errDelProj != nil {
+			return json.NewEncoder(os.Stdout).Encode(struct {
+				Status bool
+				Err    string
+			}{
+				Status: false,
+				Err:    errDelProj.Error(),
+			})
+		}
+
+		addDomainInProject, errDomInProj := dbx.AddDomainInProject(cnx.Ctx, db.AddDomainInProjectParams{
+			UUID:    pgUUID,
+			Domains: domains,
+		})
+		if errDomInProj != nil {
+			return json.NewEncoder(os.Stdout).Encode(struct {
+				UUID   string
+				Status bool
+				Err    string
+			}{
+				UUID:   pgUUID.String(),
+				Status: false,
+				Err:    errDomInProj.Error(),
+			})
+		}
+
+		if len(addDomainInProject) == 0 {
+			return json.NewEncoder(os.Stdout).Encode(struct {
+				UUID    string
+				Domains []string
+				Status  bool
+				Err     string
+			}{
+				UUID:    pgUUID.String(),
+				Domains: domains,
+				Status:  false,
+				Err:     fmt.Errorf("failed to modify domains for UUID project").Error(),
+			})
+		}
 	}
 
 	if mod_proj_srv {
 		// ProjectsServers
 	}
 
-	// Commit si tout est OK, sinon Rollback
+	// Commit si tout est OK, sinon Rollback par les return avant
 	if err := tx.Commit(cnx.Ctx); err != nil {
 		return json.NewEncoder(os.Stdout).Encode(struct {
+			UUID   string
 			Status bool
 			Err    string
 		}{
+			UUID:   pgUUID.String(),
 			Status: false,
 			Err:    err.Error(),
 		})
