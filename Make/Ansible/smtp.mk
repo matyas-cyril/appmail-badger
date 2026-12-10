@@ -1,11 +1,11 @@
 # Toute la plateforme
 .smtp_full_install:
 	ANSIBLE_CONFIG=Ansible/ansible.cfg \
-		$(VENV_DIR)/bin/ansible-playbook Ansible/smtp.yml --tags install-debian,install-sasl,install-memcached,install-rspamd,install-postfix,install-clamav,install-amavis
+		$(VENV_DIR)/bin/ansible-playbook Ansible/smtp.yml --tags install-debian,install-sasl,install-memcached,install-rspamd,install-postfix,install-clamav,install-amavis,install-appbadgerCli
 
 .smtp_full_update:
 	ANSIBLE_CONFIG=Ansible/ansible.cfg \
-		$(VENV_DIR)/bin/ansible-playbook Ansible/smtp.yml --tags update-debian,update-sasl,update-memcached,update-rspamd,update-postfix,update-clamav,update-amavis
+		$(VENV_DIR)/bin/ansible-playbook Ansible/smtp.yml --tags update-debian,update-sasl,update-memcached,update-rspamd,update-postfix,update-clamav,update-amavis,update-appbadgerCli-conf
 
 .smtp_full_upgrade: .smtp_debian_upgrade
 
@@ -98,3 +98,8 @@
 .smtp_appbadgerCli_update_conf:
 	ANSIBLE_CONFIG=Ansible/ansible.cfg \
 		$(VENV_DIR)/bin/ansible-playbook Ansible/smtp.yml --tags update-appbadgerCli-conf
+
+# Conf nftables uniquement
+.smtp_nftables_update_conf:
+	ANSIBLE_CONFIG=Ansible/ansible.cfg \
+		$(VENV_DIR)/bin/ansible-playbook Ansible/smtp.yml --tags update-nftables

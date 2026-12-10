@@ -193,3 +193,13 @@
       rescue:
         - debug:
             msg: "Erreur lors de la mise à jour de la configuration json pour appbadger-cli pour le rôle SMTP"
+
+    - name: "Mise à jour de la configuration nftables pour les serveurs SMTP"
+      block:
+        - include_role:
+            name: smtp
+          tags:
+            - update-nftables
+      rescue:
+        - debug:
+            msg: "Erreur lors de la mise à jour de la configuration nftables pour le rôle SMTP"

@@ -1,0 +1,36 @@
+#!/usr/sbin/nft -f
+
+############################################################
+#       _  _____ _____ _____ _   _ _____ ___ ___  _   _    #
+#      / \|_   _|_   _| ____| \ | |_   _|_ _/ _ \| \ | |   #
+#     / _ \ | |   | | |  _| |  \| | | |  | | | | |  \| |   #
+#    / ___ \| |   | | | |___| |\  | | |  | | |_| | |\  |   #
+#   /_/   \_\_|   |_| |_____|_| \_| |_| |___\___/|_| \_|   #
+#                                                          #
+#         CE FICHIER FAIT PARTIE DU TEMPLATE STIG          #
+#           IL EST VERSIONNÉ DANS UN DÉPÔT GIT             #
+#                 VOUS POUVEZ LE MODIFIER                  #
+#                                                          #
+############################################################
+# dépôt : https://forge-stig.gendarmerie.fr/stig/bcq/gae/template/confs-ng/conf-10-linux
+
+#
+# VOUS POUVEZ MODIFIER CE FICHIER
+#
+
+# Exemple pour ouvrir le port 500 en TCP sur l'interface Métier :
+#   add rule ip filter INPUT iifname $interface_metier tcp dport 500 accept comment "Accepte les connexions sur le port TCP/500"
+
+# Exemple pour ouvrir la plage de ports 600-650 en TCP sur l'interface Métier :
+#   add rule ip filter INPUT iifname $interface_metier tcp dport 600-650 accept comment "Accepte les connexions sur l'application MON_APP (TCP/600-650)"
+
+# Exemple pour ouvrir le port 256 en UDP uniquement pour l'IP 10.226.100.100 sur l'interface Métier :
+#   add rule ip filter INPUT iifname $interface_metier udp dport 256 ip saddr 10.226.100.100 accept comment "Accepte les connexions sur UDP/256 depuis 10.226.100.100"
+
+########################################################################
+#                                                                      #
+#      ↓ Ajouter ici les nouvelles règles pour votre application ↓     #
+#                                                                      #
+########################################################################
+add rule ip filter INPUT iifname $interface_metier tcp dport 25 accept comment "Accepte les connexions Postfix SMTP sur TCP/25"
+add rule ip filter INPUT iifname $interface_admin  tcp dport 25 accept comment "Accepte les connexions Postfix SMTP sur TCP/25"

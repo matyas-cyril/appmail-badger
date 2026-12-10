@@ -29,3 +29,8 @@
   service:
     name: memcached
     state: restarted
+
+- name: restart_nftable
+  service:
+    name: nftables
+    state: restarted

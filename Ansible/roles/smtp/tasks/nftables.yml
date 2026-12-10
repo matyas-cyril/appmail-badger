@@ -1,0 +1,25 @@
+---
+
+- name: "Vérifier la présence de /etc/nftables.d"
+  stat:
+    path: /etc/nftables.d
+  register: nftables_dir
+  tags:
+    - update-nftables
+
+- name: "Déployer la configuration nftables" 
+  template:
+    src: "{{ item.src }}"
+    dest: "{{ item.dest }}"
+    owner: "{{ item.owner }}"
+    group: "{{ item.group }}"
+    mode: "{{ item.mode }}"
+    backup: no
+  with_items:
+    - { src: 'nftables/03-Applications.nft', dest: '/etc/nftables.d/03-Applications.nft', owner: 'root', group: 'root', mode: '0644' }
+  notify: restart_nftable
+  when:
+    - nftables_dir.stat.exists
+    - nftables_dir.stat.isdir
+  tags:
+    - update-nftables

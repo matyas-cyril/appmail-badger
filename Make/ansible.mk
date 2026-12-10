@@ -56,3 +56,5 @@ smtp-rspamd-update: .smtp_rspamd_update
 
 smtp-appbadgerCli-install: .smtp_appbadgerCli_install
 smtp-appbadgerCli-update-conf: .smtp_appbadgerCli_update_conf
+
+smtp-nftables-update-conf: .smtp_nftables_update_conf

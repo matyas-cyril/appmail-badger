@@ -1,5 +1,9 @@
 ---
 # tasks file for smtp
+- include_tasks: nftables.yml
+  tags:
+    - update-nftables
+
 - include_tasks: memcached.yml
   tags:
     - install-memcached
