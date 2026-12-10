@@ -3,7 +3,7 @@ GO       ?= go
 GO_ENV   ?= CGO_ENABLED=0 GOOS=linux GOARCH=amd64 GOAMD64=v2
 NAME     ?= appbadger-cli
 ARCH     ?= amd64
-VERSION  ?= 0.1.0
+VERSION  ?= 0.1.1
 MAIN     ?= *.go
 BIN_DIR  ?= BIN
 DEB_DIR  ?= DEB
@@ -14,7 +14,7 @@ BUILD_TIME ?= $(shell date -u +%H:%M:%S)
 DIR_INSTALL ?= /usr/local/bin/
 DIR_CONF ?= /etc/appbadger/
 FILE_CONF ?= appbadger.json
-BUILD_VERSION ?= 0.1.0
+BUILD_VERSION ?= ${VERSION}
 
 # Optimisations
 BUILD_FLAGS ?= -trimpath
