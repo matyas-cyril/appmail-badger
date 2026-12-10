@@ -55,7 +55,7 @@ func domain(args []string) (int, error) {
 		// Vérification des args obligatoires
 		if domain == "" {
 			addDom.Usage()
-			return ERR_ARGS, fmt.Errorf("error: -domain is required")
+			return ERR_ARGS, fmt.Errorf("error: -name is required")
 		}
 
 		if err := pkgDomain.AddDomain(domain, *cfg); err != nil {
