@@ -7,6 +7,11 @@ import (
 	"strings"
 )
 
+const (
+	defaultSizeMax   uint64 = 3145728
+	defaultRateLimit string = "0"
+)
+
 type parseSrv struct {
 	name []string
 	ip   []netip.Addr

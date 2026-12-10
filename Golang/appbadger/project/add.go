@@ -40,7 +40,7 @@ func AddProject(args ADD, config pkgConfig.Config) error {
 	rcptPattern := strings.TrimSpace(args.RcptPattern)
 
 	if name == "" || sender == "" || len(authUsers) == 0 || len(domains) == 0 || servers == nil {
-		return fmt.Errorf("name AND sender AND auth user AND domains AND servers must defined")
+		return fmt.Errorf("name AND sender AND auths user AND domains AND servers must defined")
 	}
 
 	cnx, err := db.NewPG(db.PGServer{
@@ -70,18 +70,15 @@ func AddProject(args ADD, config pkgConfig.Config) error {
 			String: sender,
 			Valid:  true,
 		},
-		RateLimit: pgtype.Text{
-			Valid: false,
-		},
 		RcptMax: pgtype.Int2{
 			Valid: false,
 		},
-		Burst: pgtype.Int4{
-			Valid: false,
-		},
 		SizeMax: pgtype.Numeric{
-			Valid: false,
+			Int:   new(big.Int).SetUint64(defaultSizeMax),
+			Exp:   0, // entier
+			Valid: true,
 		},
+		RateLimit: defaultRateLimit,
 		RcptPattern: pgtype.Text{
 			Valid: false,
 		},
@@ -106,10 +103,7 @@ func AddProject(args ADD, config pkgConfig.Config) error {
 				Err:    err.Error(),
 			})
 		}
-		argsAddProj.RateLimit = pgtype.Text{
-			String: r,
-			Valid:  true,
-		}
+		argsAddProj.RateLimit = r
 	}
 
 	if args.RcptMax != nil {
@@ -120,10 +114,7 @@ func AddProject(args ADD, config pkgConfig.Config) error {
 	}
 
 	if args.Burst != nil {
-		argsAddProj.Burst = pgtype.Int4{
-			Int32: int32(*args.Burst),
-			Valid: true,
-		}
+		argsAddProj.Burst = int32(*args.Burst)
 	}
 
 	if args.SizeMax != nil {
@@ -140,7 +131,7 @@ func AddProject(args ADD, config pkgConfig.Config) error {
 			Valid:  true,
 		}
 	}
-
+	fmt.Println(argsAddProj.SizeMax)
 	// Ajoute des informations dans le Project
 	rsltAddProj, err := dbx.AddProject(cnx.Ctx, argsAddProj)
 	if err != nil {

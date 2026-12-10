@@ -5,10 +5,10 @@ INSERT INTO Projects (
     sqlc.arg('Name'),
     sqlc.arg('Sender'),
     sqlc.narg('ReplyTo'),
-    sqlc.narg('RcptMax'),
-    sqlc.narg('Burst'),
-    sqlc.narg('RateLimit'),
-    sqlc.narg('SizeMax'),
+    sqlc.arg('RcptMax'),
+    sqlc.arg('Burst'),
+    sqlc.arg('RateLimit'),
+    sqlc.arg('SizeMax'),
     sqlc.narg('RcptPattern'),
     sqlc.arg('Enable')
 )

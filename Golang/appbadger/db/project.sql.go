@@ -154,8 +154,8 @@ type AddProjectParams struct {
 	Sender      string         `json:"Sender"`
 	ReplyTo     pgtype.Text    `json:"ReplyTo"`
 	RcptMax     pgtype.Int2    `json:"RcptMax"`
-	Burst       pgtype.Int4    `json:"Burst"`
-	RateLimit   pgtype.Text    `json:"RateLimit"`
+	Burst       int32          `json:"Burst"`
+	RateLimit   string         `json:"RateLimit"`
 	SizeMax     pgtype.Numeric `json:"SizeMax"`
 	RcptPattern pgtype.Text    `json:"RcptPattern"`
 	Enable      bool           `json:"Enable"`
