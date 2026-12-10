@@ -1,14 +1,14 @@
 ---
 - name: "Copier le paquet deb pour appbadger-cli"
   copy:
-    src: appbadger-cli/appbadger-cli_0.1.0_amd64.deb
-    dest: /tmp/appbadger-cli_0.1.0_amd64.deb
+    src: appbadger-cli/{{ _appbadger_cli_deb }}
+    dest: /tmp/{{ _appbadger_cli_deb }}
   tags:
     - install-appbadgerCli
 
 - name: "Installer ou MAJ appbadger-cli"
   apt:
-    deb: /tmp/appbadger-cli_0.1.0_amd64.deb
+    deb: /tmp/{{ _appbadger_cli_deb }}
     state: present
   tags:
     - install-appbadgerCli

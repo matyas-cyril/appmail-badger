@@ -1,2 +1,5 @@
 # On utiliser une plateforme locale Docker
 docker: true
+
+# Paquet utiliser pour appbadger (roles/smtp/file/appbadger-cli)
+appbadger_cli_deb: appbadger-cli_0.1.1_amd64.deb

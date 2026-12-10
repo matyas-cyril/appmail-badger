@@ -3,6 +3,8 @@
 _hostname: "{%- if hostname is string -%}{{ hostname | trim }}{%- else -%}{{ ansible_hostname }}{%- endif -%}"
 _hostname_fqdn: "{%- if hostname_fqdn is string -%}{{ hostname_fqdn | trim }}{%- else -%}{{ _hostname + '.localhost' | string }}{%- endif -%}"
 
+# Paquet deb pour appbadger-cli
+_appbadger_cli_deb: "{{ appbadger_cli_deb | default('') | string | trim }}"
 
 # Postgres
 _pg_host: "{{ (pam_pg_host | default('') | string | trim) or '127.0.0.1' }}"
